@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: mlflow server --backend-store-uri "$DATABASE_URL" --host 0.0.0.0 --port "$PORT" --allowed-hosts "*"
+   startCommand: mlflow server --backend-store-uri "$DATABASE_URL" --host 0.0.0.0 --port "$PORT" --workers 1 --allowed-hosts "*"
     envVars:
       - key: DATABASE_URL
         sync: false
