@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ticketrouter-mlflow
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: mlflow server --backend-store-uri "$DATABASE_URL" --host 0.0.0.0 --port "$PORT" --serve-artifacts --artifacts-destination ./mlartifacts --allowed-hosts "*"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
